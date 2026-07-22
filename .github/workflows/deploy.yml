@@ -6,10 +6,13 @@ on:
   # Allows a manual run from the Actions tab.
   workflow_dispatch:
 
+# Publishing by pushing a branch needs only contents:write, which the default
+# GITHUB_TOKEN has. The Pages deployment API (actions/deploy-pages) instead
+# requires the repository to have Pages pre-enabled with the "GitHub Actions"
+# source — a manual step that cannot be automated, because creating a Pages
+# site needs admin rights the token is never granted.
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 # Never let two deployments race; queue instead of cancelling a live one.
 concurrency:
@@ -17,8 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Typecheck, lint and build
+  deploy:
+    name: Typecheck, lint, build and publish
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -34,8 +37,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Each step below fails the job on any error, so a broken build
-      # can never reach Pages.
+      # Each step below fails the job on any error, so a broken build can
+      # never be published.
       - name: Typecheck
         run: npm run typecheck
 
@@ -51,30 +54,24 @@ jobs:
           # to an empty string instead.
           NEXT_PUBLIC_BASE_PATH: /ramya-bim-portfolio
 
-      # Requires Pages to already be enabled on the repository:
-      #   Settings → Pages → Build and deployment → Source → "GitHub Actions"
-      #
-      # This is a one-time manual step and cannot be automated here. Passing
-      # `enablement: true` makes this action try to create the Pages site via
-      # the API, which fails with "Resource not accessible by integration" —
-      # site creation needs admin rights that the default GITHUB_TOKEN is not
-      # granted, regardless of the `pages: write` permission above.
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      # Publishes the export to the gh-pages branch using plain git — no
+      # third-party action, so nothing outside this file touches the token.
+      # The branch holds build output only and is force-replaced each run.
+      - name: Publish to gh-pages
+        working-directory: ./out
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Belt and braces: without this, Pages runs the export through
+          # Jekyll, which strips the _next/ directory and serves an
+          # unstyled page. public/.nojekyll should already provide it.
+          touch .nojekyll
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./out
-
-  deploy:
-    name: Deploy
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy ${GITHUB_SHA} from ${GITHUB_REF_NAME}"
+          git push --force \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            gh-pages
