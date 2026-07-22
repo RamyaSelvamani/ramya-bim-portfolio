@@ -14,17 +14,30 @@
  * ---------------------------------------------------------------------------
  */
 
+/** Built-in diagrams, drawn as HTML in components/diagrams/CaseDiagrams.tsx. */
+export type DiagramKey =
+  | "plan-then-place"
+  | "engineer-workflow"
+  | "data-exchange"
+  | "deployment-pipeline";
+
 /**
- * A figure slot. Frames render as labelled placeholders until `src` is set,
- * so the layout is complete and production-ready before assets arrive.
+ * A figure slot.
+ *
+ * `diagram` slots render original artwork immediately — they need no asset.
+ * `image` and `video` slots show a labelled placeholder frame until `src` is
+ * set, because only a genuine capture of the candidate's own work belongs
+ * there. The layout is complete either way.
  */
 export interface MediaSlot {
   id: string;
   kind: "image" | "diagram" | "video";
-  /** Short label shown inside the empty frame. */
+  /** Short label shown inside an empty frame. */
   label: string;
-  /** Caption shown beneath the frame in both empty and populated states. */
+  /** Caption shown beneath the frame in every state. */
   caption: string;
+  /** Set for `kind: "diagram"` — renders original artwork, no asset needed. */
+  diagram?: DiagramKey;
   /** Set once the real asset is placed in /public/media — never before. */
   src?: string;
   /** Required whenever `src` is set. */
@@ -70,22 +83,18 @@ export const caseStudies: CaseStudy[] = [
       "SlabFlexSystem — a production Revit API plug-in, developed and maintained as part of the suite. The architecture improved placement accuracy and eliminated fallback errors between main slab and drop panel processing.",
     media: [
       {
+        id: "slab-architecture",
+        kind: "diagram",
+        diagram: "plan-then-place",
+        label: "Architecture diagram",
+        caption:
+          "The two-phase plan-then-place architecture: the full layout is resolved before any family is placed.",
+      },
+      {
         id: "slab-model",
         kind: "image",
         label: "Revit model view",
-        caption: "Slab formwork placed by SlabFlexSystem.",
-      },
-      {
-        id: "slab-before-after",
-        kind: "image",
-        label: "Before / after",
-        caption: "Model before and after automated formwork placement.",
-      },
-      {
-        id: "slab-architecture",
-        kind: "diagram",
-        label: "Architecture diagram",
-        caption: "Two-phase plan-then-place flow with drop-panel zone detection.",
+        caption: "Slab formwork placed by SlabFlexSystem — before and after.",
       },
       {
         id: "slab-demo",
@@ -116,6 +125,14 @@ export const caseStudies: CaseStudy[] = [
     deliverable:
       "WallFlexSystem and ColumnFlexSystem, part of a plug-in suite spanning a 30,000+ line codebase. The engineer-facing panels drove adoption of the automation tools across engineering teams.",
     media: [
+      {
+        id: "vertical-workflow",
+        kind: "diagram",
+        diagram: "engineer-workflow",
+        label: "Workflow diagram",
+        caption:
+          "How the automation reaches the engineers who run it, and how their requirements reach the tools.",
+      },
       {
         id: "ribbon-ui",
         kind: "image",
@@ -154,9 +171,10 @@ export const caseStudies: CaseStudy[] = [
       {
         id: "integration-architecture",
         kind: "diagram",
+        diagram: "data-exchange",
         label: "Architecture diagram",
         caption:
-          "Revit plug-ins exchanging structured BIM data with external systems over REST.",
+          "Revit plug-ins exchanging structured BIM data with external systems, under bounded concurrency.",
       },
     ],
   },
@@ -182,16 +200,19 @@ export const caseStudies: CaseStudy[] = [
       "Streamlined firm-wide deployment of the plug-in suite, with the migration supporting Revit 2025 / 2026 / 2027 compatibility.",
     media: [
       {
+        id: "deployment-flow",
+        kind: "diagram",
+        diagram: "deployment-pipeline",
+        label: "Deployment diagram",
+        caption:
+          "From the plug-in suite to engineers' machines, and the versions the migration targets.",
+      },
+      {
         id: "installer-ui",
         kind: "image",
         label: "Installer",
-        caption: "NSIS installer with self-elevation and domain-restricted access.",
-      },
-      {
-        id: "auto-update",
-        kind: "image",
-        label: "Auto-update check",
-        caption: "SharePoint/OneDrive-based update check.",
+        caption:
+          "NSIS installer with self-elevation and domain-restricted access.",
       },
     ],
   },

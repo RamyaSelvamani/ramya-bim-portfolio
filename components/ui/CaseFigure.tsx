@@ -1,53 +1,64 @@
 import Image from "next/image";
+import { CaseDiagram } from "@/components/diagrams/CaseDiagrams";
 import type { MediaSlot } from "@/lib/case-studies";
 
 /**
- * A case-study figure.
+ * A case-study figure, in one of three states:
  *
- * Renders the real asset once `src` is set on the slot, and until then an
- * elegant labelled frame that states what the figure will show. The frame is
- * deliberately styled as a documentation placeholder — a drawing-sheet void
- * with hatching — rather than a broken or "coming soon" image, so the page
- * reads as complete before any screenshots exist.
+ *  - diagram  → original artwork, rendered immediately as HTML
+ *  - asset    → the real screenshot or video, once `src` is set
+ *  - pending  → a labelled placeholder frame stating what will go there
+ *
+ * The pending state is styled as a documentation void — hatched, with crop
+ * marks — so it reads as a reserved figure rather than a broken image. Only a
+ * genuine capture of the candidate's own work is ever placed in an asset slot.
  */
 export function CaseFigure({ slot }: { slot: MediaSlot }) {
-  const hasAsset = Boolean(slot.src);
+  const isDiagram = slot.kind === "diagram" && slot.diagram;
 
   return (
-    <figure className="flex flex-col overflow-hidden rounded-sm border border-hairline bg-surface-sunken">
-      <div className="relative aspect-[16/10] w-full">
-        {hasAsset ? (
-          renderAsset(slot)
-        ) : (
-          <>
-            {/* Engineering "void" hatch — 45° hairlines, barely there. */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-60"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(45deg, var(--hairline) 0 1px, transparent 1px 11px)",
-              }}
-            />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-              {/* Crop marks — the corner registration of a drawing sheet. */}
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 22 22"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-                className="text-hairline-strong"
+    <figure className="flex h-full flex-col overflow-hidden rounded-sm border border-hairline bg-surface-sunken">
+      {isDiagram ? (
+        /* Diagrams size to their content — a fixed aspect box would either
+           crop them or strand them in whitespace. */
+        <div className="flex-1 p-5 lg:p-6">
+          <CaseDiagram diagram={slot.diagram!} />
+        </div>
+      ) : (
+        <div className="relative aspect-[16/10] w-full">
+          {slot.src ? (
+            renderAsset(slot)
+          ) : (
+            <>
+              {/* Engineering "void" hatch — 45° hairlines, barely there. */}
+              <div
                 aria-hidden="true"
-              >
-                <path d="M1 7V1h6M15 1h6v6M21 15v6h-6M7 21H1v-6" />
-              </svg>
-              <span className="label-mono">{slot.label}</span>
-            </div>
-          </>
-        )}
-      </div>
+                className="absolute inset-0 opacity-60"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(45deg, var(--hairline) 0 1px, transparent 1px 11px)",
+                }}
+              />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+                {/* Crop marks — the corner registration of a drawing sheet. */}
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 22 22"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  className="text-hairline-strong"
+                  aria-hidden="true"
+                >
+                  <path d="M1 7V1h6M15 1h6v6M21 15v6h-6M7 21H1v-6" />
+                </svg>
+                <span className="label-mono">{slot.label}</span>
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       <figcaption className="border-t border-hairline bg-canvas px-4 py-3 font-mono text-[0.6875rem] leading-relaxed text-ink-subtle">
         {slot.caption}

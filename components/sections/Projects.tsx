@@ -130,15 +130,18 @@ export function Projects() {
                 {study.media.length > 0 ? (
                   <div className="mt-10 border-t border-hairline pt-10">
                     <h4 className="label-mono mb-5">Figures</h4>
-                    {/* A lone figure in a two-column grid leaves a dead half;
-                        constrain it instead. */}
-                    <div
-                      className={`grid gap-6 ${
-                        study.media.length > 1 ? "sm:grid-cols-2" : "max-w-2xl"
-                      }`}
-                    >
+                    <div className="grid items-start gap-6 sm:grid-cols-2">
                       {study.media.map((slot) => (
-                        <CaseFigure key={slot.id} slot={slot} />
+                        <div
+                          key={slot.id}
+                          /* Diagrams carry real content, so they lead at full
+                             width; pending frames pair up beneath them. */
+                          className={
+                            slot.kind === "diagram" ? "sm:col-span-2" : undefined
+                          }
+                        >
+                          <CaseFigure slot={slot} />
+                        </div>
                       ))}
                     </div>
                   </div>

@@ -6,13 +6,13 @@ on:
   # Allows a manual run from the Actions tab.
   workflow_dispatch:
 
-# Publishing by pushing a branch needs only contents:write, which the default
-# GITHUB_TOKEN has. The Pages deployment API (actions/deploy-pages) instead
-# requires the repository to have Pages pre-enabled with the "GitHub Actions"
-# source — a manual step that cannot be automated, because creating a Pages
-# site needs admin rights the token is never granted.
+# Deploying the build artifact straight to Pages keeps the repository on a
+# single branch — no gh-pages branch of generated output. This requires the
+# repository's Pages "build type" to be set to GitHub Actions, which it is.
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 # Never let two deployments race; queue instead of cancelling a live one.
 concurrency:
@@ -20,8 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Typecheck, lint, build and publish
+  build:
+    name: Typecheck, lint and build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -66,24 +66,22 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.basepath.outputs.value }}
 
-      # Publishes the export to the gh-pages branch using plain git — no
-      # third-party action, so nothing outside this file touches the token.
-      # The branch holds build output only and is force-replaced each run.
-      - name: Publish to gh-pages
-        working-directory: ./out
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # Belt and braces: without this, Pages runs the export through
-          # Jekyll, which strips the _next/ directory and serves an
-          # unstyled page. public/.nojekyll should already provide it.
-          touch .nojekyll
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
-          git init -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Deploy ${GITHUB_SHA} from ${GITHUB_REF_NAME}"
-          git push --force \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            gh-pages
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
