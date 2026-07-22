@@ -5,15 +5,13 @@ import { Projects } from "@/components/sections/Projects";
 import { Principles } from "@/components/sections/Principles";
 import { Experience } from "@/components/sections/Experience";
 import { Skills } from "@/components/sections/Skills";
+import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
 
 /**
  * Single-page document, ordered for how a BIM Manager actually reads:
  * who she is → what she knows → what she has built → how she works →
  * where she has worked → supporting credentials → how to reach her.
- *
- * `<Certifications />` exists in components/sections but is deliberately not
- * rendered — see the note at the top of that file.
  */
 export default function Home() {
   return (
@@ -25,6 +23,7 @@ export default function Home() {
       <Principles />
       <Experience />
       <Skills />
+      <Certifications />
       <Contact />
     </>
   );

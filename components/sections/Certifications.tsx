@@ -3,37 +3,45 @@ import { Section } from "@/components/ui/Section";
 import { certifications } from "@/lib/content";
 
 /**
- * ⚠️ INTENTIONALLY NOT RENDERED.
+ * Certifications — names only.
  *
- * The résumé lists five certifications by name only — no issuing body, no year,
- * no credential URL. Unverifiable credentials read as weaker than none at all
- * to a technical reviewer, so this section is held back until those details are
- * supplied.
+ * The résumé lists these five by name and nothing else. Issuer, year,
+ * credential ID and verification URL are deliberately absent rather than
+ * guessed at.
  *
- * To enable: import and place `<Certifications />` in app/page.tsx (after
- * `<Skills />`), renumber the sections that follow it, and add its anchor to
- * `navigation` in lib/site.ts. Extend `certifications` in lib/content.ts to
- * carry issuer, year and URL before doing so.
+ * The card layout already reserves the space those details will occupy: add
+ * optional `issuer`, `year` and `url` fields to `certifications` in
+ * lib/content.ts and render them in the marked slot below — no layout change
+ * is required.
  */
 export function Certifications() {
   return (
     <Section
       id="certifications"
-      index="--"
+      index="07"
       eyebrow="Certifications"
       title="Certifications."
+      lede="Held certifications, as listed on the résumé."
     >
-      <ul className="grid gap-x-12 gap-y-3 sm:grid-cols-2">
+      {/* Discrete bordered cards rather than a gap-px grid: five items across
+          three columns leaves a sixth cell empty, and a shared background
+          would render that gap as a visible grey block. */}
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((certification, i) => (
           <li key={certification}>
-            <Reveal delay={(i % 2) * 0.04} className="flex gap-3.5">
+            <Reveal
+              delay={(i % 3) * 0.04}
+              className="h-full border border-hairline bg-canvas p-6 lg:p-7"
+            >
               <span
                 aria-hidden="true"
-                className="mt-2.5 h-px w-3 shrink-0 bg-hairline-strong"
+                className="block h-px w-8 bg-accent"
               />
-              <span className="text-[0.9375rem] leading-relaxed text-ink-muted">
+              <h3 className="mt-5 text-[0.9375rem] leading-snug font-semibold text-ink">
                 {certification}
-              </span>
+              </h3>
+              {/* Issuer, year and credential link render here once verified —
+                  the card already has room for them. */}
             </Reveal>
           </li>
         ))}

@@ -27,7 +27,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           # Caches ~/.npm keyed on package-lock.json.
           cache: npm
 
@@ -53,6 +53,11 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Turns Pages on via the API if it has never been enabled, instead of
+          # failing with "Get Pages site failed ... Not Found" and requiring
+          # someone to flip the switch in Settings first.
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

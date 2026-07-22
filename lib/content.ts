@@ -25,9 +25,6 @@ export const profile = {
   phoneHref: "+918056065865",
   linkedin: "https://www.linkedin.com/in/ramya-s-873bb9274",
   linkedinLabel: "linkedin.com/in/ramya-s-873bb9274",
-  /** Supplied by the candidate — the résumé does not list a GitHub profile. */
-  github: "https://github.com/RamyaSelvamani",
-  githubLabel: "github.com/RamyaSelvamani",
   resumePath: "/resume.pdf",
 } as const;
 

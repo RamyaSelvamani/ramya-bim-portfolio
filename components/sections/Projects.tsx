@@ -1,4 +1,5 @@
 import { CaseFigure } from "@/components/ui/CaseFigure";
+import { FormworkIsometric } from "@/components/ui/FormworkIsometric";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { TagList } from "@/components/ui/Tag";
@@ -25,6 +26,27 @@ export function Projects() {
       title="Four engineering case studies from the production plug-in suite."
       lede="Developed and maintained at LTM on L&T Construction projects. Each study sets out the problem, the engineering challenge, the solution and what was delivered."
     >
+      {/* Reference plate: what a slab formwork assembly is, drawn in isometric.
+          Original artwork illustrating the domain — explicitly labelled as a
+          reference diagram so it is never mistaken for project output. */}
+      <Reveal className="mb-8 overflow-hidden border border-hairline bg-surface-sunken lg:mb-10">
+        <div className="grid lg:grid-cols-12">
+          <div className="flex items-center justify-center p-8 lg:col-span-8 lg:p-10">
+            <FormworkIsometric className="w-full max-w-2xl text-ink opacity-45" />
+          </div>
+          <div className="flex flex-col justify-center border-t border-hairline p-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:p-10">
+            <p className="label-mono">Reference diagram</p>
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-muted">
+              The assembly these plug-ins place: a plywood deck over secondary
+              and primary beams, carried on props with four-way heads.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-subtle">
+              Drawn for reference — not project output.
+            </p>
+          </div>
+        </div>
+      </Reveal>
+
       <div className="space-y-8 lg:space-y-10">
         {caseStudies.map((study, i) => (
           <Reveal key={study.id} delay={i === 0 ? 0 : 0.04}>

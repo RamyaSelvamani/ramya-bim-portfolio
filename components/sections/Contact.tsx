@@ -29,12 +29,6 @@ const channels = [
     external: true,
   },
   {
-    field: "GitHub",
-    value: profile.githubLabel,
-    href: profile.github,
-    external: true,
-  },
-  {
     field: "Location",
     value: profile.location,
     href: null,
@@ -46,10 +40,11 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      index="07"
+      index="08"
       eyebrow="Contact"
       title="Get in touch."
       lede="The fastest way to reach me is email. The full résumé is available as a PDF below."
+      tone="surface"
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
         <Reveal className="lg:col-span-7">
@@ -86,7 +81,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.08} className="lg:col-span-5">
-          <div className="border border-hairline bg-surface p-7 lg:p-8">
+          <div className="border border-hairline bg-canvas p-7 lg:p-8">
             <h3 className="text-base font-semibold tracking-tight text-ink">
               Full résumé
             </h3>

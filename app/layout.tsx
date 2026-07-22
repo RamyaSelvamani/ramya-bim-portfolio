@@ -84,7 +84,7 @@ const personJsonLd = {
   image: `${siteOrigin}${ogImageUrl}`,
   email: `mailto:${profile.email}`,
   telephone: profile.phoneHref,
-  sameAs: [profile.linkedin, profile.github],
+  sameAs: [profile.linkedin],
   knowsLanguage: [...languages],
   address: {
     "@type": "PostalAddress",

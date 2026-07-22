@@ -8,7 +8,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-hairline bg-surface py-14">
+    <footer className="border-t border-hairline bg-canvas py-14">
       <Container>
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
@@ -65,16 +65,6 @@ export function SiteFooter() {
                     className="text-sm text-ink-muted transition-colors hover:text-ink"
                   >
                     LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-ink-muted transition-colors hover:text-ink"
-                  >
-                    GitHub
                   </a>
                 </li>
                 <li>
