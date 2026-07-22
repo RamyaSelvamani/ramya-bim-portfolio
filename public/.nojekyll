@@ -1,0 +1,5 @@
+Required by GitHub Pages.
+
+Without this file, Pages runs the export through Jekyll, which ignores any
+directory beginning with an underscore. That would strip the entire `_next/`
+folder — every stylesheet and script — and serve an unstyled, broken page.

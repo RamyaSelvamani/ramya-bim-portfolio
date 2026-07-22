@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN SYSTEM — "Structural Graphite"
+   --------------------------------------------------------------------------
+   An enterprise engineering register: near-black ink on architectural white,
+   hairline rules, generous whitespace, and exactly ONE accent (a deep
+   technical blue). No gradients, no glow, no decorative colour.
+   Reference points: Autodesk, Bentley Systems, Microsoft, Apple.
+
+   Theme follows the operating system via prefers-color-scheme. There is no
+   toggle by design: zero JavaScript, zero hydration mismatch, zero flash.
+   ========================================================================== */
+
+:root {
+  /* Surfaces — lightest to most recessed */
+  --canvas: #ffffff;
+  --surface: #f7f8f9;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eef0f2;
+
+  /* Ink — descending emphasis */
+  --ink: #0b0e11;
+  /* Contrast on --canvas: ink 18.9:1 · muted 6.8:1 · subtle 5.3:1 — all AA. */
+  --ink-muted: #515c68;
+  --ink-subtle: #626c78;
+
+  /* Structure */
+  --hairline: #e2e6ea;
+  --hairline-strong: #cdd4db;
+
+  /* Accent — used sparingly: links, active nav, key data, focus rings */
+  --accent: #14507d;
+  --accent-hover: #0e3d61;
+  --accent-soft: #eaf1f7;
+  --accent-ink: #ffffff;
+
+  /* Elevation — restrained; enterprise UI does not float */
+  --shadow-card: 0 1px 2px rgb(11 14 17 / 0.04), 0 8px 24px rgb(11 14 17 / 0.04);
+  --shadow-header: 0 1px 0 var(--hairline);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0a0c0e;
+    --surface: #0f1317;
+    --surface-raised: #14191e;
+    --surface-sunken: #070909;
+
+    --ink: #e9edf1;
+    /* Verified against --surface, the lighter of the two dark backgrounds. */
+    --ink-muted: #9aa5b1;
+    --ink-subtle: #828d99;
+
+    --hairline: #222930;
+    --hairline-strong: #333c45;
+
+    --accent: #74afdd;
+    --accent-hover: #9ac7ea;
+    --accent-soft: #11212e;
+    --accent-ink: #0a0c0e;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.24);
+  }
+}
+
+/* Expose tokens to Tailwind as utilities: bg-canvas, text-ink-muted, etc.
+   `inline` keeps the utilities pointing at the live var, so the media query
+   above re-themes the whole site without duplicating a single utility class. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Fluid display scale — no media queries needed for headline sizing */
+  --text-display: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+
+  --text-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.6rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.025em;
+
+  --text-h3: clamp(1.25rem, 1.1rem + 0.65vw, 1.6rem);
+  --text-h3--line-height: 1.22;
+  --text-h3--letter-spacing: -0.017em;
+
+  --text-lede: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  --text-lede--line-height: 1.6;
+
+  /* Consistent vertical rhythm between major sections */
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+  /* Next.js 16 no longer overrides scroll-behavior on route transitions
+     unless this attribute is present — see docs/upgrading/version-16. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Anchored sections must clear the sticky header when jumped to. */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* A single, consistent, high-contrast focus ring across the whole site. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Component-level primitives used in more than one place
+   -------------------------------------------------------------------------- */
+
+@layer components {
+  /* Uppercase monospace micro-label — the recurring "technical annotation"
+     motif that gives the site its engineering-document character. */
+  .label-mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility & print
+   -------------------------------------------------------------------------- */
+
+/* Honour reduced-motion globally: entrance animations collapse to their final
+   state rather than merely running faster. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Entrance animations are driven by JavaScript. If it is disabled or fails,
+   the pre-rendered opacity:0 would leave a blank page — force the final state. */
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Navigation and calls-to-action are meaningless on paper. */
+  [data-print-hide] {
+    display: none !important;
+  }
+}
