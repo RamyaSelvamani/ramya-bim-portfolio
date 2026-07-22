@@ -12,7 +12,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-hairline bg-canvas py-8">
+    <footer className="border-t border-hairline bg-surface py-8">
       <Container>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">

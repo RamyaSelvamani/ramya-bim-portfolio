@@ -7,7 +7,7 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      index="03"
+      index="04"
       eyebrow="Experience"
       title="3+ years of software engineering, converging on BIM."
       tone="surface"
@@ -17,7 +17,7 @@ export function Experience() {
           <li key={role.id}>
             <Reveal
               delay={i === 0 ? 0 : 0.03}
-              className="grid gap-x-8 gap-y-2 border-b border-hairline py-5 lg:grid-cols-12"
+              className="grid gap-x-8 gap-y-2 border-b border-hairline py-4 lg:grid-cols-12"
             >
               <div className="lg:col-span-3">
                 <p className="label-mono">{role.period}</p>

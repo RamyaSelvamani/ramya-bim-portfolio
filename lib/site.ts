@@ -57,27 +57,29 @@ export function withBasePath(path: string): string {
 export const siteConfig = {
   url: siteUrl,
   title: "Ramya S — BIM Automation Developer | Revit API (C#) Specialist",
-  /** 154 characters — under the ~155 limit search engines truncate at. */
+  /** Leads with the transferable capability. Under the ~155-character limit. */
   description:
-    "BIM Automation Developer and Revit API (C#) specialist building production plug-ins for structural formwork automation at LTM on L&T Construction projects.",
+    "BIM Automation Developer specialising in Revit API (C#) plug-in development — production automation tools that reduce manual modeling effort across BIM workflows.",
   /**
    * Search relevance for the roles this profile actually matches.
    * Deliberately short — a long list reads as keyword stuffing and is ignored.
    */
   keywords: [
+    "BIM Developer",
     "BIM Automation Developer",
     "Revit API Developer",
-    "BIM Software Engineer",
-    "C# Revit Developer",
-    "Construction Technology Engineer",
     "Revit Plugin Development",
-    "Formwork Automation",
+    "C# Revit Developer",
+    "BIM Software Engineer",
+    "BIM Workflow Automation",
+    "Revit Tool Development",
   ],
 } as const;
 
 /** Anchor targets for the primary navigation. Order defines the page order. */
 export const navigation = [
   { href: "#projects", label: "Work" },
+  { href: "#workflow", label: "Workflow" },
   { href: "#skills", label: "Expertise" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },

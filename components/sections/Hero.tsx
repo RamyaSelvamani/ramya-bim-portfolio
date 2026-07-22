@@ -12,10 +12,10 @@ import { withBasePath } from "@/lib/site";
 const titleBlock = [
   { field: "Role", value: profile.role },
   { field: "Specialism", value: profile.specialism },
+  { field: "Builds", value: "Revit plug-ins · WPF tooling · REST integration" },
   { field: "Employer", value: "LTM" },
   { field: "Client", value: "L&T Construction" },
-  { field: "Focus", value: "Structural formwork automation" },
-  { field: "Based in", value: profile.location },
+  { field: "Domain", value: "Structural formwork automation" },
 ];
 
 export function Hero() {

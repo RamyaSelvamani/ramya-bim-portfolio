@@ -4,11 +4,13 @@
  * Every statement traces to a bullet on the résumé's LTM / L&T Construction
  * entry. Nothing is invented.
  *
- * Kept deliberately short: a recruiter scans for what was built and what it
- * was built with. The full detail lives in the downloadable résumé PDF.
+ * Titles lead with the engineering capability — plug-in development, tooling,
+ * performance, deployment — because that is what transfers between BIM roles.
+ * The formwork domain appears where it explains what the tool actually does,
+ * not as the headline.
  *
- * No proprietary source, internal architecture beyond what the résumé already
- * states publicly, or business-sensitive detail appears here.
+ * Kept short: a recruiter scans for what was built and what it was built with.
+ * The full detail lives in the downloadable résumé PDF.
  * ---------------------------------------------------------------------------
  */
 
@@ -20,12 +22,6 @@ export interface Project {
   title: string;
   summary: string;
   stack: string[];
-  /**
-   * Genuine capture of the candidate's own work, cropped from the supplied
-   * screenshots. `alt` describes only what is visible — it never claims more.
-   */
-  image: string;
-  alt: string;
 }
 
 export const projects: Project[] = [
@@ -33,37 +29,28 @@ export const projects: Project[] = [
     id: "slabflexsystem",
     index: "01",
     system: "SlabFlexSystem",
-    title: "Horizontal Formwork Automation",
+    title: "Geometry-Driven Placement Automation",
     summary:
-      "Automates slab formwork — plywood, secondary and primary beams, props, four-way heads and tripods — using a two-phase plan-then-place architecture with polygon ray-casting for boundary and drop-panel zone detection.",
+      "A Revit API plug-in that resolves the whole layout before placing anything: polygon ray-casting detects boundaries and drop-panel zones, and interval-based obstruction avoidance separates the two phases. Places plywood, beams, props, four-way heads and tripods.",
     stack: ["C#", "Revit API", "Computational geometry", "Ray-casting"],
-    image: "/media/plugin-formwork-ui.jpg",
-    alt:
-      "The plug-in’s Horizontal Formwork dialog inside Revit, showing structure type, load parameters and member selection.",
   },
   {
     id: "wall-column-flexsystem",
     index: "02",
     system: "WallFlexSystem · ColumnFlexSystem",
-    title: "Vertical Formwork Automation",
+    title: "Engineer-Facing Revit Tooling",
     summary:
-      "Automates vertical formwork across walls and columns, with WPF/WinForms panels inside Revit giving structural and formwork engineers direct control of the tools.",
+      "Two Revit API plug-ins fronted by WPF/WinForms panels inside Revit, giving structural and formwork engineers direct control of the automation. Requirements gathered from the engineers who run the tools, and translated into production software.",
     stack: ["C#", "Revit API", "WPF", "WinForms"],
-    image: "/media/column-formwork-model.jpg",
-    alt:
-      "Column formwork modelled in Revit, with walers and push-pull props.",
   },
   {
     id: "performance-integration",
     index: "03",
     system: "Plug-in suite — cross-cutting",
-    title: "Performance & BIM Data Integration",
+    title: "Performance Engineering & BIM Data Integration",
     summary:
-      "Replaced per-loop FilteredElementCollector rebuilds with pre-built HashSet lookups, parallelised external BIM data-service calls with Task.WhenAll under SemaphoreSlim, and integrated FastAPI REST for structured data exchange.",
-    stack: ["C#", "Task.WhenAll", "SemaphoreSlim", "FastAPI"],
-    image: "/media/revit-model-overview.jpg",
-    alt:
-      "Structural model with formwork elements placed across the building.",
+      "Replaced per-loop FilteredElementCollector rebuilds with pre-built HashSet lookups, parallelised external BIM data-service calls with Task.WhenAll under SemaphoreSlim, and integrated FastAPI REST for structured data exchange between Revit and external systems.",
+    stack: ["C#", "Task.WhenAll", "SemaphoreSlim", "FastAPI", "REST"],
   },
   {
     id: "deployment-migration",
@@ -73,8 +60,5 @@ export const projects: Project[] = [
     summary:
       "NSIS installer with self-elevation and domain-restricted enterprise access, SharePoint/OneDrive auto-update checks, and migration from .NET Framework 4.8 to .NET 8 for Revit 2025/2026/2027 support.",
     stack: ["NSIS", ".NET 8", "SharePoint", "OneDrive"],
-    image: "/media/slab-formwork-model.jpg",
-    alt:
-      "Slab formwork modelled across multiple floors, with props and beams.",
   },
 ];

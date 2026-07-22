@@ -19,10 +19,9 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      index="02"
+      index="03"
       eyebrow="Expertise"
       title="BIM automation, end to end."
-      tone="surface"
     >
       {/* BIM & automation specialisms — the differentiating skills */}
       <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -46,7 +45,7 @@ export function Skills() {
       {/* Supporting stack */}
       {/* Two columns even on the narrowest screens — these are short tag
           lists, and stacking them four deep doubles the scroll for no gain. */}
-      <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-4 lg:gap-8">
+      <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4 lg:gap-8">
         {skillGroups.map((group, i) => (
           <Reveal key={group.id} delay={i * 0.03}>
             <h3 className="label-mono border-t border-hairline pt-4">
@@ -60,7 +59,7 @@ export function Skills() {
       </div>
 
       {/* Credentials */}
-      <div className="mt-10 grid gap-8 lg:grid-cols-12">
+      <div className="mt-8 grid gap-7 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <h3 className="label-mono border-t border-hairline pt-4">
             Education

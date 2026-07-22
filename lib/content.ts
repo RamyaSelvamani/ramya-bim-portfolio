@@ -17,7 +17,7 @@ export const profile = {
   name: "Ramya S",
   initials: "RS",
   role: "BIM Automation Developer",
-  specialism: "Revit API (C#) Specialist",
+  specialism: "Revit API (C#) Plug-in Development",
   location: "Chennai, Tamil Nadu, India",
   email: "ramyaselvamanisk@gmail.com",
   phone: "+91 8056065865",
@@ -29,11 +29,17 @@ export const profile = {
 } as const;
 
 /**
- * The hero positioning statement. Condensed from the résumé's Professional
- * Summary — designed so a BIM Manager understands the candidate in one read.
+ * Hero positioning statement.
+ *
+ * Leads with the transferable engineering capability — Revit API plug-in
+ * development and BIM workflow automation — with the formwork domain as
+ * supporting context rather than the identity. Every claim is carried by the
+ * résumé: "cutting manual modeling effort significantly", "improving placement
+ * accuracy", and "aligning automation workflows and model outputs with ISO BIM
+ * standards".
  */
 export const heroStatement =
-  "I build production Revit API (C#) plug-ins that automate structural formwork — placing plywood, beams and props across wall, column and slab systems, and cutting manual modeling effort significantly.";
+  "BIM Automation Developer specialising in Revit API (C#), developing custom plug-ins that automate repetitive BIM workflows and significantly reduce manual modeling effort. Experienced in building production-ready automation for structural formwork — walls, columns, slabs, plywood, beams and props — delivering faster, more accurate and standardised Revit output.";
 
 /** Résumé Professional Summary, reproduced faithfully. */
 export const summary =
@@ -52,7 +58,7 @@ export const keyFacts = [
   {
     value: "3",
     unit: "suites",
-    label: "Slab, wall and column systems",
+    label: "Revit API plug-in suites in production",
   },
   {
     value: "2025–2027",
