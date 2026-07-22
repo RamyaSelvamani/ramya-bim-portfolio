@@ -39,7 +39,27 @@ export const profile = {
  * standards".
  */
 export const heroStatement =
-  "BIM Automation Developer specialising in Revit API (C#), developing custom plug-ins that automate repetitive BIM workflows and significantly reduce manual modeling effort. Experienced in building production-ready automation for structural formwork — walls, columns, slabs, plywood, beams and props — delivering faster, more accurate and standardised Revit output.";
+  "I build custom Revit API (C#) plug-ins that automate repetitive BIM workflows and significantly reduce manual modeling effort.";
+
+/**
+ * Second-rank supporting sentence. Splitting the statement gives the hero a
+ * hierarchy — a recruiter reads the first line and can stop there.
+ */
+export const heroSupport =
+  "Production-ready automation for structural formwork — walls, columns, slabs, plywood, beams and props — delivering faster, more accurate and standardised Revit output.";
+
+/**
+ * Capability chips for the first-glance scan. Each is a résumé term: these are
+ * the words a BIM Developer posting is screened against.
+ */
+export const heroCapabilities = [
+  "Revit API",
+  "C#",
+  ".NET",
+  "WPF / WinForms",
+  "REST APIs",
+  "Python",
+] as const;
 
 /** Résumé Professional Summary, reproduced faithfully. */
 export const summary =
@@ -58,7 +78,7 @@ export const keyFacts = [
   {
     value: "3",
     unit: "suites",
-    label: "Revit API plug-in suites in production",
+    label: "Plug-in suites in production",
   },
   {
     value: "2025–2027",
@@ -102,10 +122,16 @@ export const expertise: ExpertiseArea[] = [
       "Plug-in architecture, family placement, geometry and parameter manipulation.",
   },
   {
-    id: "formwork",
-    title: "Formwork Automation",
+    id: "revit-ui",
+    title: "Revit UI Development",
     description:
-      "Wall, column and slab (drop panel) formwork systems, quantity take-off, scheduling.",
+      "WPF / WinForms ribbon panels and engineer-facing automation controls.",
+  },
+  {
+    id: "data-integration",
+    title: "BIM Data Integration",
+    description:
+      "FastAPI-based REST APIs for Revit ↔ external system data exchange.",
   },
   {
     id: "iso",
@@ -114,22 +140,16 @@ export const expertise: ExpertiseArea[] = [
       "Aligning automation workflows and model outputs with ISO BIM standards.",
   },
   {
-    id: "revit-ui",
-    title: "Revit UI Development",
-    description:
-      "WPF / WinForms ribbon panels and engineer-facing automation controls.",
-  },
-  {
     id: "deployment",
     title: "Deployment & Versioning",
     description:
       "NSIS installer scripting, auto-update pipelines, multi-version Revit support (2025–2027).",
   },
   {
-    id: "data-integration",
-    title: "BIM Data Integration",
+    id: "formwork",
+    title: "Formwork Automation",
     description:
-      "FastAPI-based REST APIs for Revit ↔ external system data exchange.",
+      "Wall, column and slab (drop panel) formwork systems, quantity take-off, scheduling.",
   },
 ];
 

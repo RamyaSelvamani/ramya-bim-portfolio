@@ -1,7 +1,13 @@
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { heroStatement, keyFacts, profile } from "@/lib/content";
+import {
+  heroCapabilities,
+  heroStatement,
+  heroSupport,
+  keyFacts,
+  profile,
+} from "@/lib/content";
 import { withBasePath } from "@/lib/site";
 
 /**
@@ -48,7 +54,7 @@ export function Hero() {
 
               {/* The single most important line on the site: what she is.
                   Sized as a primary heading, not a caption. */}
-              <p className="mt-5 text-h3 font-medium text-balance text-ink">
+              <p className="mt-4 max-w-lg text-h3 font-medium text-balance text-ink">
                 {profile.role}
                 <span className="text-ink-subtle"> — </span>
                 {profile.specialism}
@@ -56,9 +62,28 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <p className="mt-7 max-w-xl text-lede text-pretty text-ink-muted">
+              <p className="mt-6 max-w-xl text-lede text-pretty text-ink">
                 {heroStatement}
               </p>
+              <p className="mt-3.5 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-ink-muted">
+                {heroSupport}
+              </p>
+
+              {/* First-glance capability scan — the terms a BIM Developer
+                  posting is screened against, all drawn from the résumé. */}
+              <ul
+                aria-label="Core technologies"
+                className="mt-6 flex flex-wrap gap-2"
+              >
+                {heroCapabilities.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-sm border border-hairline-strong px-2.5 py-1 font-mono text-[0.6875rem] tracking-wide text-ink"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
 
             <Reveal delay={0.16}>

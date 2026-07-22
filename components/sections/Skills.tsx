@@ -93,7 +93,7 @@ export function Skills() {
 
         <Reveal delay={0.08} className="lg:col-span-2">
           <h3 className="label-mono border-t border-hairline pt-4">
-            Languages
+            Spoken languages
           </h3>
           <div className="mt-4">
             <TagList items={languages} label="Spoken languages" />
