@@ -45,14 +45,26 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # Derived rather than hard-coded, so renaming the repository can never
+      # leave the build pointing at the wrong path:
+      #   <user>.github.io  → user site, served at the domain root → ""
+      #   anything else     → project site, served at /<repo>
+      - name: Derive base path from repository name
+        id: basepath
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          if [[ "$REPO" == *.github.io ]]; then
+            echo "value=" >> "$GITHUB_OUTPUT"
+            echo "User site: serving from the domain root."
+          else
+            echo "value=/$REPO" >> "$GITHUB_OUTPUT"
+            echo "Project site: serving from /$REPO."
+          fi
+
       - name: Build static export
         run: npm run build
         env:
-          # This repository is a project repo, so Pages serves it from
-          # /ramya-bim-portfolio. Must match REPOSITORY in lib/site.ts.
-          # For a user site (<user>.github.io) or a custom domain, set this
-          # to an empty string instead.
-          NEXT_PUBLIC_BASE_PATH: /ramya-bim-portfolio
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.basepath.outputs.value }}
 
       # Publishes the export to the gh-pages branch using plain git — no
       # third-party action, so nothing outside this file touches the token.

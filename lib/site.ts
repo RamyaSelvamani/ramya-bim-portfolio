@@ -14,18 +14,24 @@ const GITHUB_USERNAME = "RamyaSelvamani";
 export const REPOSITORY = "ramya-bim-portfolio";
 
 /**
- * Path prefix the site is served under.
+ * Path prefix the site is served under, following GitHub's own convention:
  *
- * A project repository (`github.com/<user>/ramya-portfolio`) publishes to
- * `https://<user>.github.io/ramya-portfolio/`, so every asset must be prefixed.
- * Override with the NEXT_PUBLIC_BASE_PATH environment variable:
- *   - user site (`<user>.github.io`) or custom domain → set it to "" (empty)
- *   - project repo                                    → leave unset
+ *   <user>.github.io  → user site, served at the domain root      → ""
+ *   anything else     → project site, served at /<repo>           → "/<repo>"
+ *
+ * NEXT_PUBLIC_BASE_PATH overrides it (the deploy workflow derives the same
+ * value from the real repository name, so a rename cannot desynchronise the
+ * two). Set it to "" for a custom domain.
  *
  * NEXT_PUBLIC_* variables are inlined at build time, so this resolves
  * identically on the server and in the browser.
  */
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? `/${REPOSITORY}`;
+const conventionalBasePath = REPOSITORY.endsWith(".github.io")
+  ? ""
+  : `/${REPOSITORY}`;
+
+export const basePath =
+  process.env.NEXT_PUBLIC_BASE_PATH ?? conventionalBasePath;
 
 /**
  * Origin only — no path. Used as the metadata base.
