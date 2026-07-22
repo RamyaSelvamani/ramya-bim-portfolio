@@ -51,13 +51,16 @@ jobs:
           # to an empty string instead.
           NEXT_PUBLIC_BASE_PATH: /ramya-bim-portfolio
 
+      # Requires Pages to already be enabled on the repository:
+      #   Settings → Pages → Build and deployment → Source → "GitHub Actions"
+      #
+      # This is a one-time manual step and cannot be automated here. Passing
+      # `enablement: true` makes this action try to create the Pages site via
+      # the API, which fails with "Resource not accessible by integration" —
+      # site creation needs admin rights that the default GITHUB_TOKEN is not
+      # granted, regardless of the `pages: write` permission above.
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          # Turns Pages on via the API if it has never been enabled, instead of
-          # failing with "Get Pages site failed ... Not Found" and requiring
-          # someone to flip the switch in Settings first.
-          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
