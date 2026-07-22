@@ -38,7 +38,7 @@ export function Hero() {
       />
 
       <Container className="relative">
-        <div className="grid items-start gap-14 pt-16 pb-16 md:pt-24 lg:grid-cols-12 lg:gap-12 lg:pt-28 lg:pb-24">
+        <div className="grid items-start gap-10 pt-12 pb-12 md:pt-16 lg:grid-cols-12 lg:gap-12 lg:pt-20 lg:pb-16">
           {/* Identity and positioning */}
           <div className="lg:col-span-7">
             <Reveal>
@@ -66,7 +66,7 @@ export function Hero() {
                 data-print-hide
                 className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
-                <ActionLink href="#projects">View case studies</ActionLink>
+                <ActionLink href="#projects">View work</ActionLink>
                 <ActionLink
                   href={withBasePath(profile.resumePath)}
                   download
@@ -87,7 +87,7 @@ export function Hero() {
               {titleBlock.map(({ field, value }) => (
                 <div
                   key={field}
-                  className="flex items-baseline justify-between gap-6 border-b border-hairline px-5 py-4 last:border-b-0"
+                  className="flex items-baseline justify-between gap-6 border-b border-hairline px-5 py-3 last:border-b-0"
                 >
                   <dt className="label-mono shrink-0">{field}</dt>
                   <dd className="text-right text-sm font-medium text-ink">
@@ -110,7 +110,7 @@ export function Hero() {
                 delay={i * 0.05}
                 /* Rules sit between cells only: no left rule on the first cell
                    of a row, no top rule on the first row, at either breakpoint. */
-                className="border-l border-hairline py-7 pr-6 pl-6 [&:nth-child(2n+1)]:border-l-0 [&:nth-child(2n+1)]:pl-0 [&:nth-child(n+3)]:border-t lg:border-l lg:px-8 lg:[&:first-child]:pl-0 lg:[&:nth-child(2n+1)]:border-l lg:[&:nth-child(2n+1)]:pl-8 lg:[&:nth-child(n+3)]:border-t-0 lg:[&:first-child]:border-l-0"
+                className="border-l border-hairline py-5 pr-6 pl-6 [&:nth-child(2n+1)]:border-l-0 [&:nth-child(2n+1)]:pl-0 [&:nth-child(n+3)]:border-t lg:border-l lg:px-8 lg:[&:first-child]:pl-0 lg:[&:nth-child(2n+1)]:border-l lg:[&:nth-child(2n+1)]:pl-8 lg:[&:nth-child(n+3)]:border-t-0 lg:[&:first-child]:border-l-0"
               >
                 <dt className="sr-only">{label}</dt>
                 <dd>

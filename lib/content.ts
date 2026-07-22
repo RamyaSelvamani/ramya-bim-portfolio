@@ -129,6 +129,9 @@ export const expertise: ExpertiseArea[] = [
 
 /* -------------------------------------------------------------------------- */
 /* Professional experience                                                     */
+/*                                                                             */
+/* One line per role. The résumé PDF carries the full bullet list; repeating   */
+/* it here would make the page a document rather than a summary.               */
 /* -------------------------------------------------------------------------- */
 
 export interface Role {
@@ -138,7 +141,7 @@ export interface Role {
   client?: string;
   period: string;
   current?: boolean;
-  highlights: string[];
+  summary: string;
 }
 
 export const experience: Role[] = [
@@ -149,17 +152,8 @@ export const experience: Role[] = [
     client: "L&T Construction",
     period: "Jun 2025 – Present",
     current: true,
-    highlights: [
-      "Developed and maintain a suite of Revit API (C#) plug-ins (SlabFlexSystem, WallFlexSystem, ColumnFlexSystem) automating horizontal and vertical formwork workflows across a 30,000+ line codebase, drastically cutting manual modeling effort.",
-      "Engineered automated placement algorithms for plywood, secondary/primary beams, props, four-way heads, and tripods, using face-hosted family placement, FilteredElementCollector queries, and polygon ray-casting for boundary and drop-panel zone detection.",
-      "Designed a two-phase plan-then-place architecture with interval-based structural obstruction avoidance, improving placement accuracy and eliminating fallback errors between main slab and drop panel processing.",
-      "Built WPF/WinForms UI panels inside Revit that give structural and formwork engineers intuitive controls for the automation tools, driving adoption across engineering teams.",
-      "Improved plug-in performance by replacing per-loop FilteredElementCollector rebuilds with pre-built HashSet lookups, and parallelized external BIM data-service calls using Task.WhenAll with SemaphoreSlim-based concurrency.",
-      "Explored and integrated FastAPI-based REST APIs to enable structured BIM data exchange between Revit plug-ins and external systems.",
-      "Built and refined an NSIS-based installer with self-elevation, domain-restricted enterprise access, and SharePoint/OneDrive-based auto-update checks for streamlined firm-wide deployment.",
-      "Leading migration of the plug-in suite from .NET Framework 4.8 to .NET 8 to support Revit 2025/2026/2027 compatibility.",
-      "Collaborate directly with structural and formwork engineers to gather domain requirements and translate them into production-grade automation software.",
-    ],
+    summary:
+      "Revit API (C#) plug-in suite automating horizontal and vertical formwork across a 30,000+ line codebase, cutting manual modeling effort.",
   },
   {
     id: "avenir",
@@ -167,12 +161,8 @@ export const experience: Role[] = [
     company: "Avenir Innovative",
     client: "NIC",
     period: "Dec 2024 – Jun 2025",
-    highlights: [
-      ".NET Web Application: Built a configurable web-scraping platform allowing users to define scraping categories and generate customizable reports (format, layout, content).",
-      "Python Web Scraping Tool: Engineered a scraping system with Beautiful Soup, Requests, and Selenium to extract software version data across multiple sites, including pagination handling for dynamic pages.",
-      "Automated JSON data generation with validation methods, reducing data errors by 20% and enabling seamless third-party API integration.",
-      "Optimized scraping performance with multiprocessing and asyncio for parallel execution, cutting overall scraping time by 40%.",
-    ],
+    summary:
+      "Configurable .NET web-scraping platform and a Python scraping system with Beautiful Soup, Requests and Selenium; cut scraping time by 40%.",
   },
   {
     id: "ventureit",
@@ -180,30 +170,24 @@ export const experience: Role[] = [
     company: "VentureIT",
     client: "NIC",
     period: "Dec 2023 – Nov 2024",
-    highlights: [
-      "Built a fully dynamic ticket-raising module in Laravel Livewire with real-time form validation, streamlining ticket creation for back-office users.",
-      "Designed a PostgreSQL database structure for dynamic form data and complex ticket-tracking workflows; custom queries improved unresolved-ticket retrieval time by 25%.",
-      "Deployed Laravel and Python applications on Ubuntu Linux servers, configuring Nginx, Apache, PostgreSQL, and MySQL.",
-    ],
+    summary:
+      "Dynamic ticket-raising module in Laravel Livewire with a PostgreSQL schema for ticket-tracking workflows; improved retrieval time by 25%.",
   },
   {
     id: "ltimindtree",
     title: "Trainee Developer — Internship",
     company: "LTI Mindtree",
     period: "Dec 2022 – Jun 2023",
-    highlights: [
-      "Supported the SSC Payroll System (ASP.NET MVC, SQL Server); updated login form security and queried SQL Server via Entity Framework for credential validation.",
-      "Developed client profile card and payroll view features for employee information, salary calculation, and reporting.",
-    ],
+    summary:
+      "Supported the SSC Payroll System in ASP.NET MVC and SQL Server, querying via Entity Framework.",
   },
   {
     id: "revolite",
     title: "Front-End Developer — Internship",
     company: "Revolite Info Tech Pvt Ltd",
     period: "Aug 2022 – Sep 2022",
-    highlights: [
-      "Designed a school web application (ASP.NET, HTML, CSS, Bootstrap, JavaScript) with academic program listings and institutional information pages.",
-    ],
+    summary:
+      "School web application in ASP.NET, HTML, CSS, Bootstrap and JavaScript.",
   },
 ];
 

@@ -93,7 +93,7 @@
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.035em;
 
-  --text-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.6rem);
+  --text-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.1rem);
   --text-h2--line-height: 1.12;
   --text-h2--letter-spacing: -0.025em;
 
@@ -104,8 +104,9 @@
   --text-lede: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
   --text-lede--line-height: 1.6;
 
-  /* Consistent vertical rhythm between major sections */
-  --spacing-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  /* Vertical rhythm between sections. Deliberately tight: the page is meant
+     to be scanned in a few screens, not read as a document. */
+  --spacing-section: clamp(2.75rem, 2rem + 2.5vw, 4rem);
 }
 
 /* --------------------------------------------------------------------------

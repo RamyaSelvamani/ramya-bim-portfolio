@@ -11,7 +11,7 @@ const GITHUB_USERNAME = "RamyaSelvamani";
  * Must match the actual repository — renaming it on GitHub means changing
  * this line and `NEXT_PUBLIC_BASE_PATH` in .github/workflows/deploy.yml.
  */
-export const REPOSITORY = "ramya-bim-portfolio";
+export const REPOSITORY = "ramyaselvamani.github.io";
 
 /**
  * Path prefix the site is served under, following GitHub's own convention:
@@ -77,10 +77,8 @@ export const siteConfig = {
 
 /** Anchor targets for the primary navigation. Order defines the page order. */
 export const navigation = [
-  { href: "#expertise", label: "Expertise" },
-  { href: "#projects", label: "Projects" },
-  { href: "#principles", label: "Principles" },
+  { href: "#projects", label: "Work" },
+  { href: "#skills", label: "Expertise" },
   { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ] as const;

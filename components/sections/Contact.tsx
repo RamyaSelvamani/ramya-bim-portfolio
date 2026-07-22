@@ -40,7 +40,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      index="08"
+      index="04"
       eyebrow="Contact"
       title="Get in touch."
       lede="The fastest way to reach me is email. The full résumé is available as a PDF below."
@@ -52,7 +52,7 @@ export function Contact() {
             {channels.map(({ field, value, href, external }) => (
               <div
                 key={field}
-                className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-hairline py-5"
+                className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-hairline py-3.5"
               >
                 <dt className="label-mono">{field}</dt>
                 <dd className="text-[0.9375rem] font-medium break-all text-ink">
